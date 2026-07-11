@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import MagneticButton from "@/components/motion/MagneticButton";
 import MenuOverlay from "@/components/sections/MenuOverlay";
+import Logo from "@/components/ui/Logo";
 import { site } from "@/lib/site";
 
 export default function Navbar() {
@@ -45,21 +46,7 @@ export default function Navbar() {
             className="flex shrink-0 items-center gap-2 rounded-full px-2 py-1"
             data-cursor
           >
-            <span
-              className="grid h-7 w-7 place-items-center rounded-lg text-bg"
-              style={{ background: "var(--grad-euphoria)" }}
-              aria-hidden
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M4 20L9 4l3 9 3-9 5 16"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
+            <Logo size={30} />
             <span className="hidden font-display text-base tracking-tight sm:inline">
               Eupho<span className="text-gradient">Connects</span>
             </span>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Marquee from "@/components/motion/Marquee";
 import FlipText from "@/components/motion/FlipText";
+import Logo from "@/components/ui/Logo";
 import { navItems, site } from "@/lib/site";
 
 export default function Footer() {
@@ -17,7 +18,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
           <div className="flex items-center gap-2">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-[image:var(--grad-euphoria)]" />
+            <Logo size={28} />
             <span className="font-display text-lg">
               Eupho<span className="text-gradient">Connects</span>
             </span>
