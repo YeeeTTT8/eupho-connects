@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Eupho Connects — design tokens                                     */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: #06060b;
+  --bg-soft: #0c0c16;
+  --fg: #f2f0ff;
+  --muted: #a6a3c4;
+  --line: rgba(255, 255, 255, 0.09);
+
+  --violet: #7c5cff;
+  --indigo: #4c3bff;
+  --cyan: #22d3ee;
+  --magenta: #ff5db1;
+  --amber: #ffb35c;
+  --neon: #b026ff; /* neon purple — nav link hover / accents */
+
+  --grad-euphoria: linear-gradient(120deg, #7c5cff 0%, #22d3ee 45%, #ff5db1 100%);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-violet: var(--violet);
+  --color-indigo: var(--indigo);
+  --color-cyan: var(--cyan);
+  --color-magenta: var(--magenta);
+  --color-amber: var(--amber);
+  --color-neon: var(--neon);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Lenis owns scrolling */
+  scroll-padding-top: 7rem; /* offset for the fixed pill navbar on anchor jumps */
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+/* Hide native cursor on precise pointers where the custom cursor runs */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor {
+    cursor: none;
+  }
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+::selection {
+  background: var(--violet);
+  color: #fff;
+}
+
+/* Thin scrollbar (mostly hidden — Lenis) */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Typography helpers                                                 */
+/* ------------------------------------------------------------------ */
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.text-gradient {
+  background: var(--grad-euphoria);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 240, 255, 0.55);
+}
+
+/* Fluid display sizes */
+.display-xl {
+  font-size: clamp(2.75rem, 11vw, 12rem);
+}
+.display-lg {
+  font-size: clamp(2.25rem, 7vw, 6.5rem);
+}
+.display-md {
+  font-size: clamp(1.75rem, 4.5vw, 4rem);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable atmosphere                                                */
+/* ------------------------------------------------------------------ */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hairline {
+  border-top: 1px solid var(--line);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Marquee                                                            */
+/* ------------------------------------------------------------------ */
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee-x var(--marquee-duration, 28s) linear infinite;
+}
+.marquee-track[data-reverse="true"] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Nav links — white, transition to neon purple on hover              */
+/* ------------------------------------------------------------------ */
+.nav-link {
+  position: relative;
+  color: #ffffff;
+  transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover,
+.nav-link[data-active="true"] {
+  color: var(--neon);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35em;
+  height: 1px;
+  width: 0;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Flip / roll hover — text rolls up to reveal a neon copy            */
+/* ------------------------------------------------------------------ */
+.flip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1.15;
+  padding-bottom: 0.02em;
+}
+.flip__inner {
+  display: inline-block;
+  position: relative;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+/* neon duplicate sitting one line below the original */
+.flip__inner::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--neon);
+  white-space: nowrap;
+}
+/* trigger on the flip itself, or any link/button wrapping it */
+.flip:hover .flip__inner,
+a:hover .flip__inner,
+button:hover .flip__inner {
+  transform: translateY(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip__inner {
+    transition: none;
+  }
+  .flip:hover .flip__inner,
+  a:hover .flip__inner,
+  button:hover .flip__inner {
+    transform: none;
+    color: var(--neon);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Custom cursor                                                      */
+/* ------------------------------------------------------------------ */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  border-radius: 9999px;
+  background: #fff;
+  will-change: transform, width, height;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reduced motion                                                     */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
